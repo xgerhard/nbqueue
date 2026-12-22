@@ -54,7 +54,10 @@ class InstallTest extends TestCase
 
         $this->withSession(['Nightbot-auth' => $session->id]);
 
-        $this->get('/install/auto')->assertOk()->assertSee('Install commands')->assertSee('name="_token"', false)->assertDontSee('alert-warning');
-        $this->post('/install/auto')->assertOk()->assertSee('No command selected to add.');
+        $page = $this->get('/install/auto')->assertOk()->assertSee('Install commands')->assertSee('name="_token"', false)->assertDontSee('alert-warning');
+        $this->assertSame(1, substr_count($page->getContent(), 'checked="checked"'), 'Only !q is preselected');
+
+        $this->post('/install/auto', ['command' => ['join' => ['enable' => 'on', 'name' => '']]])
+            ->assertOk()->assertSee('Command code can\'t be empty.');
     }
 }
