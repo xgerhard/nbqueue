@@ -55,6 +55,7 @@ class CommandTest extends TestCase
         $this->assertStringContainsString('@amy', $this->command('random 1 subscriber'));
         $this->assertStringContainsString('@bob, with message: "hi there"', $this->command('next'));
         $this->assertStringContainsString('queue is empty', $this->command('next'));
+        $this->get("/$id")->assertOk()->assertSee('Queue is empty');
     }
 
     public function test_moderator_commands(): void

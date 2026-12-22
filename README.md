@@ -49,3 +49,15 @@ Now you'll be able to run chat commands directly through the browser by setting 
 - `http://localhost:8080/?q=join%20test%20message` will run `!q join test message`
 - `http://localhost:8080/?q=next%202` will run `!q next 2`
 - `http://localhost:8080/?q=list` will run `!q list`
+
+### Nightbot and Twitch login (optional)
+The automatic installer (`/install/auto`) needs a Nightbot application, `!adduser` needs a Twitch application. Add their credentials to the `o_auth_providers` table:
+
+```sql
+INSERT INTO o_auth_providers (name, client_id, client_secret, auth_url, token_url, scope, redirect_url, local_redirect) VALUES
+('Nightbot', '...', '...', 'https://api.nightbot.tv/oauth2/authorize?response_type=code', 'https://api.nightbot.tv/oauth2/token', 'commands', 'http://localhost:8080/auth/Nightbot', '/install/auto'),
+('twitch', '...', '...', '', 'https://id.twitch.tv/oauth2/token', '', '', '');
+```
+
+### Tests
+Run `php artisan test`
