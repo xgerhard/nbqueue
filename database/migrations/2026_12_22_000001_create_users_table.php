@@ -15,6 +15,8 @@ return new class extends Migration
             $table->string('name', 150);
             $table->string('displayName', 150);
             $table->timestamps();
+
+            $table->index(['provider_id', 'provider']);
         });
     }
 

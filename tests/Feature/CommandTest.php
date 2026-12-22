@@ -81,6 +81,13 @@ class CommandTest extends TestCase
         $this->assertStringContainsString('no position specified', $this->command('remove abc'));
     }
 
+    public function test_too_long_texts_are_rejected(): void
+    {
+        $this->assertStringContainsString('Max length of queue name is 150', $this->command('add '.str_repeat('x', 151)));
+        $this->assertStringContainsString('Max length of user message is 100', $this->command('adduser bob '.str_repeat('x', 101)));
+        $this->assertStringContainsString('Max length of user message is 100', $this->command('join '.str_repeat('x', 101)));
+    }
+
     public function test_next_shows_every_user_it_removes(): void
     {
         foreach (['bob', 'amy', 'joe'] as $user) {

@@ -58,8 +58,7 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'timezone' => env('DB_TIMEZONE', '+00:00'),
-            // The production tables have required columns without a default, which strict mode rejects.
-            'strict' => env('DB_STRICT_MODE', false),
+            'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),

@@ -106,6 +106,9 @@ class QueueHandler
         $strUsername = $aMessage[0];
         array_shift($aMessage);
 
+        if(strlen(implode(' ', $aMessage)) > 100)
+            return $this->returnText('Error: Max length of user message is 100');
+
         try
         {
             $oUser = $this->getTwitchUser($strUsername);
@@ -518,6 +521,9 @@ class QueueHandler
 
         if(trim($strName) == '')
             return $this->returnText('No queue name given');
+
+        if(strlen($strName) > 150)
+            return $this->returnText('Error: Max length of queue name is 150');
 
         $oQueue = $this->channel->getQueue($strName);
         if(!$oQueue)
