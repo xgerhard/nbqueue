@@ -1,29 +1,20 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Application Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register all of the routes for an application.
-| It is a breeze. Simply tell Lumen the URIs it should respond to
-| and give it the Closure to call when that URI is requested.
-|
-*/
-use App\src\Channel;
-use App\src\Queue;
-use App\src\QueueUser;
-use App\src\User;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CommandController;
+use App\Http\Controllers\InstallController;
+use App\Http\Controllers\QueueController;
+use Illuminate\Support\Facades\Route;
 
-$router->get('auth/{service}', 'AuthController@AuthHandler');
+Route::get('auth/{service}', [AuthController::class, 'AuthHandler']);
 
-$router->get('install/auto', 'InstallController@startAuto');
-$router->post('install/auto', 'InstallController@installAuto');
-$router->get('install/manual', 'InstallController@startManual');
+Route::get('install/auto', [InstallController::class, 'startAuto']);
+Route::post('install/auto', [InstallController::class, 'installAuto']);
+Route::get('install/manual', [InstallController::class, 'startManual']);
 
-$router->get('/', 'CommandController@QueryParser');
-
-// Remove /list/ from the subdomain
-$strListPath = isset($_SERVER['HTTP_HOST']) ? (explode('.', $_SERVER['HTTP_HOST'])[0] === 'nbq' ? '' : 'list') : '';
-
-$router->get($strListPath .'/{channelId}[/{name}]', 'QueueController@list');
+// No 'web' middleware: Nightbot sends no cookies, so every command would create a new session.
+Route::withoutMiddleware('web')->group(function () {
+    Route::get('/', [CommandController::class, 'QueryParser']);
+    Route::get('list/{channelId}/{name?}', [QueueController::class, 'list']);
+    Route::get('{channelId}/{name?}', [QueueController::class, 'list'])->whereNumber('channelId');
+});

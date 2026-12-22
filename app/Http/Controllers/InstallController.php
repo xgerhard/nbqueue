@@ -1,13 +1,12 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use Laravel\Lumen\Routing\Controller as BaseController;
-use App\OAuth\OAuthHandler;
-use App\src\Session;
-use App\src\NightbotAPI;
+use App\Services\NightbotAPI;
+use App\Services\OAuthHandler;
 use Illuminate\Http\Request;
 
-class InstallController extends BaseController
+class InstallController extends Controller
 {
     public function startAuto()
     {
@@ -71,7 +70,7 @@ class InstallController extends BaseController
 
         if(empty($aErrors))
         {
-            $oNightbotAPI = new NightbotApi($strAccessToken);
+            $oNightbotAPI = new NightbotAPI($strAccessToken);
             $aCustomCommands = $oNightbotAPI->getCustomCommands();
 
             $aUserCommands = [];
@@ -103,13 +102,13 @@ class InstallController extends BaseController
             }
             $bSuccess = true;
         }
-        return view('install', ['commands' => $this->getQueueCommands(), 'errors' => $aErrors, 'success' => $bSuccess]);
+        return view('install', ['commands' => $this->getQueueCommands(), 'installErrors' => $aErrors, 'success' => $bSuccess]);
     }
 
     public function isLoggedIn()
     {
         $OAuthHandler = new OAuthHandler('Nightbot');
-        if(Session::has('Nightbot-auth') && $login = $OAuthHandler->isAuthValid(Session::pull('Nightbot-auth'), true))
+        if(session()->has('Nightbot-auth') && $login = $OAuthHandler->isAuthValid(session('Nightbot-auth'), true))
         {
             return $login;
         }
@@ -236,4 +235,3 @@ class InstallController extends BaseController
         return substr(str_shuffle(str_repeat($pool, $iLength)), 0, $iLength);
     }
 }
-?>

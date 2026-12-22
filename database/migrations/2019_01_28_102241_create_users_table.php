@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateUsersTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -19,8 +19,8 @@ class CreateUsersTable extends Migration
             $table->timestamps();
             $table->string('provider', 100);
             $table->string('provider_id', 100);
-            $table->string('name', 150)->collation('utf8mb4_general_ci');
-            $table->string('displayName', 150)->collation('utf8mb4_general_ci');
+            $table->string('name', 150);
+            $table->string('displayName', 150);
         });
     }
 
@@ -33,4 +33,4 @@ class CreateUsersTable extends Migration
     {
         Schema::dropIfExists('users');
     }
-}
+};

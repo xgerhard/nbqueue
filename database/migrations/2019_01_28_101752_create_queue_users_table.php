@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateQueueUsersTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -19,7 +19,7 @@ class CreateQueueUsersTable extends Migration
             $table->timestamps();
             $table->integer('queue_id')->length(10)->unsigned();
             $table->integer('user_id')->length(10)->unsigned();
-            $table->string('message', 150)->collation('utf8mb4_general_ci');
+            $table->string('message', 150);
             $table->tinyInteger('user_level')->length(2)->default(1);
         });
     }
@@ -33,4 +33,4 @@ class CreateQueueUsersTable extends Migration
     {
         Schema::dropIfExists('queue_users');
     }
-}
+};

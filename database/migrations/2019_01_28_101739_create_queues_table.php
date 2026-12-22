@@ -1,10 +1,11 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateQueuesTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -17,7 +18,7 @@ class CreateQueuesTable extends Migration
             $table->engine = 'InnoDB';
             $table->increments('id');
             $table->timestamps();
-            $table->string('name', 150)->collation('utf8mb4_general_ci');
+            $table->string('name', 150);
             $table->tinyInteger('is_open')->length(2)->nullable()->default(0);
             $table->integer('channel_id')->length(10)->unsigned();
             $table->tinyInteger('user_level')->length(2)->default(1);
@@ -43,4 +44,4 @@ class CreateQueuesTable extends Migration
     {
         Schema::dropIfExists('queues');
     }
-}
+};

@@ -39,11 +39,11 @@ Sign in with Nightbot here, the installer will add the selected commands to Nigh
 
 ## Development
 1. Get the repository: `git clone https://github.com/xgerhard/nbqueue`
-2. From the nbqueue folder run `composer install`
-3. Rename `.env.example` to `.env` and set your database details
+2. From the nbqueue folder run `composer install` (requires PHP 8.4)
+3. Copy `.env.example` to `.env` and run `php artisan key:generate`. It uses a SQLite file by default, set the `DB_*` values to use MySQL
 4. Run `php artisan migrate` to install the required tables
 5. Normally the app only accepts requests made by Nightbot. If your `APP_DEBUG` value is set to `true` in your `.env` file the app will manually add the Nightbot headers, you can set the virtual user and channel [here](app/Http/Controllers/CommandController.php)
-6. Start a local webserver from the public folder: `php -S localhost:8080`
+6. Start a local webserver: `php artisan serve --port=8080`
 
 Now you'll be able to run chat commands directly through the browser by setting the `q` parameter in the url, for example:
 - `http://localhost:8080/?q=join%20test%20message` will run `!q join test message`
