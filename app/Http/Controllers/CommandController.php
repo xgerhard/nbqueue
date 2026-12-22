@@ -1,27 +1,27 @@
 <?php
+
 namespace App\Http\Controllers;
 
+use App\Services\QueueHandler;
 use Illuminate\Http\Request;
-use Laravel\Lumen\Routing\Controller as BaseController;
-use App\src\QueueHandler;
-use xgerhard\nbheaders\nbheaders;
+use xgerhard\nbheaders\NBHeaders;
 
-class CommandController extends BaseController
+class CommandController extends Controller
 {
     public function QueryParser(Request $request)
     {
         if($request->has('q'))
         {
-            $aQuery = explode(' ', trim($request->input('q')));
+            $aQuery = explode(' ', trim((string) $request->input('q')));
             if(!empty($aQuery) && $strAction = $this->getAction($aQuery[0]))
             {
                 array_shift($aQuery);
                 $strMessage = empty($aQuery) ? '' : urldecode(implode(' ', $aQuery));
-                $oNbHeaders = new nbheaders();
+                $oNbHeaders = new NBHeaders();
 
                 // If APP_DEBUG is set to true in your .env, you can set a test user & channel here, so the script works from the browser.
                 // This will manually set the request headers that are normally send by Nightbot urlFetch: https://docs.nightbot.tv/commands/variables/urlfetch
-                if(env('APP_DEBUG'))
+                if(config('app.debug'))
                 {
                     $oNbHeaders->setUser([
                         'name' => 'xgerhard',
@@ -38,13 +38,13 @@ class CommandController extends BaseController
                     ]);
                 }
 
-                if(!$oNbHeaders->isNightbotRequest())
+                if(!$oNbHeaders->hasNightbotHeaders())
                 {
                     return 'This command only works through Nightbot.';
                 }
 
                 try{
-                    $oQH = new QueueHandler($oNbHeaders->getChannel());
+                    $oQH = new QueueHandler($oNbHeaders->getChannel(), $oNbHeaders->getProvider());
                     if($oNbHeaders->getUser()) $oQH->setUser($oNbHeaders->getUser());
 
                     switch($strAction)
@@ -115,7 +115,7 @@ class CommandController extends BaseController
                         break;
 
                         case 'remove':
-                            return $oQH->removeQueueUser($strMessage);
+                            return $oQH->removeQueueUser((int) $strMessage);
                         break;
 
                         case 'promote':
@@ -174,4 +174,3 @@ class CommandController extends BaseController
         return false;
     }
 }
-?>

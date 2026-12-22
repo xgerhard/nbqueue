@@ -1,25 +1,25 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use App\OAuth\OAuthHandler;
+use App\Services\OAuthHandler;
 use Illuminate\Http\Request;
 use Exception;
-use Log;
+use Illuminate\Support\Facades\Log;
 
-class AuthController
+class AuthController extends Controller
 {
     public function AuthHandler(Request $request, $strService)
     {
         try
         {
             $OAuthHandler = new OAuthHandler($strService);
-            $OAuthHandler->runAuth($request);
+            return $OAuthHandler->runAuth($request);
         }
         catch(Exception $e)
         {
             Log::error($e);
-            echo 'Something went wrong, please try again later.';
+            return 'Something went wrong, please try again later.';
         }
     }
 }
-?>

@@ -39,13 +39,25 @@ Sign in with Nightbot here, the installer will add the selected commands to Nigh
 
 ## Development
 1. Get the repository: `git clone https://github.com/xgerhard/nbqueue`
-2. From the nbqueue folder run `composer install`
-3. Rename `.env.example` to `.env` and set your database details
+2. From the nbqueue folder run `composer install` (requires PHP 8.4)
+3. Copy `.env.example` to `.env` and run `php artisan key:generate`. It uses a SQLite file by default, set the `DB_*` values to use MySQL
 4. Run `php artisan migrate` to install the required tables
 5. Normally the app only accepts requests made by Nightbot. If your `APP_DEBUG` value is set to `true` in your `.env` file the app will manually add the Nightbot headers, you can set the virtual user and channel [here](app/Http/Controllers/CommandController.php)
-6. Start a local webserver from the public folder: `php -S localhost:8080`
+6. Start a local webserver: `php artisan serve --port=8080`
 
 Now you'll be able to run chat commands directly through the browser by setting the `q` parameter in the url, for example:
 - `http://localhost:8080/?q=join%20test%20message` will run `!q join test message`
 - `http://localhost:8080/?q=next%202` will run `!q next 2`
 - `http://localhost:8080/?q=list` will run `!q list`
+
+### Nightbot and Twitch login (optional)
+The automatic installer (`/install/auto`) needs a Nightbot application, `!adduser` needs a Twitch application. Add their credentials to the `o_auth_providers` table:
+
+```sql
+INSERT INTO o_auth_providers (name, client_id, client_secret, auth_url, token_url, scope, redirect_url, local_redirect) VALUES
+('Nightbot', '...', '...', 'https://api.nightbot.tv/oauth2/authorize?response_type=code', 'https://api.nightbot.tv/oauth2/token', 'commands', 'http://localhost:8080/auth/Nightbot', '/install/auto'),
+('twitch', '...', '...', '', 'https://id.twitch.tv/oauth2/token', '', '', '');
+```
+
+### Tests
+Run `php artisan test`

@@ -15,10 +15,10 @@
             Installation complete, thanks for trying out the queue system!
         </p>
     @else
-        @if(isset($errors) && !empty($errors))
+        @if(!empty($installErrors))
         <div class="alert alert-warning">
             <ul>
-            @foreach($errors as $error)
+            @foreach($installErrors as $error)
                 <li><strong>Error:</strong> {{$error}}</li>
             @endforeach
             </ul>
@@ -37,6 +37,7 @@
             </p>
             @if(isset($commands) && !empty($commands))
             <form action="" method="POST">
+                @csrf
                 <table class="table table-striped">
                     <thead>
                         <tr>

@@ -33,7 +33,7 @@
                         </div>
                         <div id="c{{ $queue->id }}" class="panel-collapse collapse @if($queue->id == $channel->active)in @endif">
                             <ul class="list-group">
-                                @if(isset($queue->queueUsers) && !empty($queue->queueUsers))
+                                @if($queue->queueUsers->isNotEmpty())
                                 @foreach($queue->queueUsers as $i => $user)
                                 <li class="list-group-item">{{ $i+1 }}. {{ $user->user->displayName }}
                                     @if(trim($user->message) != "")<blockquote class="user-message">{{ $user->message }}</blockquote>@endif
