@@ -110,7 +110,8 @@ class OAuthHandler
                 'grant_type' => $bRefresh === false ? 'authorization_code' : 'refresh_token',
                 $bRefresh === false ? 'code' : 'refresh_token' => $strCode,
                 'client_id'    => $this->provider->client_id,
-                'client_secret' => $this->provider->client_secret
+                'client_secret' => $this->provider->client_secret,
+                'redirect_uri' => $this->provider->redirect_url
             ]
         ]);
         return json_decode($oResponse->getBody()->getContents());

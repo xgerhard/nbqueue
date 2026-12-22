@@ -64,11 +64,6 @@ class InstallController extends BaseController
             }
         }
 
-        if(empty($aCommandNames))
-        {
-            $aErrors[] = 'No command selected to add.';
-        }
-
         if(empty($aErrors))
         {
             $oNightbotAPI = new NightbotApi($strAccessToken);

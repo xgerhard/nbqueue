@@ -49,7 +49,7 @@
                     @foreach($commands as $title => $command)
                         <tr>
                             <td>
-                            <input type="checkbox" name="command[{{$title}}][enable]" checked="checked" @if(isset($command['main_command'])) disabled @endif /></td>
+                            <input type="checkbox" name="command[{{$title}}][enable]" @if(isset($command['main_command'])) checked="checked" disabled @endif /></td>
                             <td>@if(isset($command['main_command'])) {{$command['name']}} @else <input type="text" name="command[{{$title}}][name]" value="{{$command['name']}}"/> @endif </td>
                             <td>{{$command['description']}}</td>
                         </tr>
