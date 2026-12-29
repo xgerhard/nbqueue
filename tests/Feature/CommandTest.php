@@ -58,6 +58,19 @@ class CommandTest extends TestCase
         $this->get("/$id")->assertOk()->assertSee('Queue is empty');
     }
 
+    public function test_leading_at_signs_are_not_doubled(): void
+    {
+        $this->assertStringStartsWith('@bob: Successfully joined', $this->command('join', '@bob', 'everyone'));
+        $this->assertStringEndsWith(': @bob', $this->command('who'));
+        $this->assertStringEndsWith(': @bob', $this->command('next'));
+    }
+
+    public function test_adduser_accepts_a_leading_at_sign(): void
+    {
+        $this->command('join', 'bob', 'everyone');
+        $this->assertStringContainsString('User "bob" already in queue', $this->command('adduser @bob'));
+    }
+
     public function test_moderator_commands(): void
     {
         $this->assertStringContainsString('Successfully added queue "Fortnite"', $this->command('add Fortnite'));

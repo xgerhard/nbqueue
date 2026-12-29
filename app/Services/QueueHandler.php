@@ -103,7 +103,7 @@ class QueueHandler
             return $this->returnText('Please provide a username to add to the queue');
 
         $aMessage = explode(' ', $strMessage);
-        $strUsername = $aMessage[0];
+        $strUsername = ltrim($aMessage[0], '@');
         array_shift($aMessage);
 
         if(strlen(implode(' ', $aMessage)) > 100)
